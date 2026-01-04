@@ -1,0 +1,45 @@
+style> :root {
+  color-scheme: dark;
+}
+
+/* Subtle grid background */
+.bg-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, .06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, .06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Timeline connector */
+.timeline:before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(99, 102, 241, .0), rgba(99, 102, 241, .9), rgba(16, 185, 129, .7), rgba(99, 102, 241, .0));
+}
+
+@media (min-width: 768px) {
+  .timeline:before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Smooth details open */
+details>summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .chev {
+  transform: rotate(180deg);
+}
+
+.shadow-soft {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+.focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, .55);
+}

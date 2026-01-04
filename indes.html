@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend Developer Pallavi Pandit Roadmap — Visual + Timetable + Projects</title>
+    <meta name="description"
+        content="A beginner-to-advanced frontend developer roadmap with a visual path, daily study timetable, project ideas, and a learning website structure." />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css" </head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 bg-grid">
+    <!-- Top bar -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/75 backdrop-blur">
+        <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-2 font-semibold tracking-tight">
+                <span
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/15 ring-1 ring-indigo-400/30">
+                    <span class="text-indigo-300">FD</span>
+                </span>
+                <span>Frontend Roadmap Pallavi Pandit</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 text-sm">
+                <a class="px-3 py-2 rounded-lg hover:bg-white/5" href="#roadmap">Roadmap</a>
+                <a class="px-3 py-2 rounded-lg hover:bg-white/5" href="#timetable">Daily Plan</a>
+                <a class="px-3 py-2 rounded-lg hover:bg-white/5" href="#projects">Projects</a>
+                <a class="px-3 py-2 rounded-lg hover:bg-white/5" href="#structure">Site Structure</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="btnExport"
+                    class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 ring-1 ring-white/10 text-sm focus-ring"
+                    title="Export your plan as JSON">
+                    <span>Export</span>
+                    <span class="text-slate-400">JSON</span>
+                </button>
+                <button id="btnReset"
+                    class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/20 ring-1 ring-rose-400/25 text-sm focus-ring"
+                    title="Reset saved progress">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main id="top" class="mx-auto max-w-6xl px-4">
+        <section class="pt-10 pb-6 md:pt-14 md:pb-8">
+            <div class="grid md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-8">
+                    <h1 class="text-3xl md:text-5xl font-bold leading-tight">
+                        Visual Frontend Developer Roadmap
+                        <span class="text-indigo-300">(Beginner → Advanced)</span>
+                    </h1>
+                    <p class="mt-4 text-slate-300 max-w-2xl">
+                        Learn step-by-step with a clear roadmap, generate a daily study timetable, and pick projects
+                        that match your level.
+                        Track your progress—everything is saved in your browser.
+                    </p>
+
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="#roadmap"
+                            class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 shadow-soft ring-1 ring-indigo-400/30 focus-ring">Start
+                            the roadmap</a>
+                        <a href="#timetable"
+                            class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 ring-1 ring-white/10 focus-ring">Generate
+                            daily plan</a>
+                        <a href="#projects"
+                            class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/20 ring-1 ring-emerald-400/25 focus-ring">Browse
+                            project ideas</a>
+                    </div>
+
+                    <div class="mt-6 grid sm:grid-cols-3 gap-3">
+                        <div class="p-4 rounded-2xl bg-white/5 ring-1 ring-white/10">
+                            <div class="text-xs text-slate-400">Levels</div>
+                            <div class="mt-1 text-2xl font-semibold" id="statLevels">9</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 ring-1 ring-white/10">
+                            <div class="text-xs text-slate-400">Topics</div>
+                            <div class="mt-1 text-2xl font-semibold" id="statTopics">—</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 ring-1 ring-white/10">
+                            <div class="text-xs text-slate-400">Completed</div>
+                            <div class="mt-1 text-2xl font-semibold" id="statDone">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="md:col-span-4">
+                    <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-4 md:p-5">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h2 class="font-semibold">Your progress</h2>
+                                <p class="text-sm text-slate-400 mt-1">Check off topics as you learn.</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs text-slate-400">Saved locally</div>
+                                <div class="text-sm">LocalStorage</div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-300">Overall</span>
+                                <span id="overallPct" class="tabular-nums">0%</span>
+                            </div>
+                            <div class="mt-2 h-2.5 rounded-full bg-white/10 overflow-hidden">
+                                <div id="overallBar" class="h-full w-0 bg-gradient-to-r from-indigo-500 to-emerald-400">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 grid grid-cols-2 gap-2 text-sm">
+                            <button id="btnCheckAll"
+                                class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 ring-1 ring-white/10 focus-ring">Check
+                                all</button>
+                            <button id="btnUncheckAll"
+                                class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 ring-1 ring-white/10 focus-ring">Uncheck
+                                all</button>
+                        </div>
+
+                        <div class="mt-4 text-xs text-slate-400">
+                            Tip: Use the timetable section to schedule your learning based on hours/day.
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Roadmap -->
+        <section id="roadmap" class="py-8 md:py-10">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold">✅ Visual Roadmap</h2>
+                    <p class="mt-2 text-slate-300">Click a level to expand. Tick topics to track learning progress.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 items-center">
+                    <label class="text-sm text-slate-300">Filter:</label>
+                    <select id="levelFilter"
+                        class="bg-slate-900/60 ring-1 ring-white/10 rounded-xl px-3 py-2 text-sm focus-ring">
+                        <option value="all">All levels</option>
+                    </select>
+                    <label class="inline-flex items-center gap-2 text-sm text-slate-300 ml-2">
+                        <input id="toggleDone" type="checkbox" class="accent-indigo-500" />
+                        Hide completed topics
+                    </label>
+                </div>
+            </div>
+
+            <div class="mt-6 relative timeline" id="timeline"></div>
+        </section>
+
+        <!-- Timetable -->
+        <section id="timetable" class="py-8 md:py-10">
+            <div class="flex items-end justify-between gap-4 flex-wrap">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold">📅 Daily Study Timetable</h2>
+                    <p class="mt-2 text-slate-300">Generate a daily plan using your available time and learning pace.
+                    </p>
+                </div>
+                <div class="text-xs text-slate-400">Auto-based on roadmap topics</div>
+            </div>
+
+            <div class="mt-6 grid lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-5 rounded-2xl bg-white/5 ring-1 ring-white/10 p-4 md:p-5">
+                    <h3 class="font-semibold">Plan settings</h3>
+                    <div class="mt-4 grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-sm text-slate-300">Hours per day</label>
+                            <input id="hoursPerDay" type="number" min="0.5" max="12" step="0.5" value="2"
+                                class="mt-1 w-full rounded-xl bg-slate-900/60 ring-1 ring-white/10 px-3 py-2 text-sm focus-ring" />
+                            <p class="mt-1 text-xs text-slate-400">Example: 1.5, 2, 3…</p>
+                        </div>
+                        <div>
+                            <label class="text-sm text-slate-300">Days per week</label>
+                            <input id="daysPerWeek" type="number" min="1" max="7" step="1" value="6"
+                                class="mt-1 w-full rounded-xl bg-slate-900/60 ring-1 ring-white/10 px-3 py-2 text-sm focus-ring" />
+                            <p class="mt-1 text-xs text-slate-400">Keep 1 rest day if possible.</p>
+                        </div>
+                        <div>
+                            <label class="text-sm text-slate-300">Session style</label>
+                            <select id="sessionStyle"
+                                class="mt-1 w-full rounded-xl bg-slate-900/60 ring-1 ring-white/10 px-3 py-2 text-sm focus-ring">
+                                <option value="balanced" selected>Balanced (learn + practice)</option>
+                                <option value="practice">Practice-heavy</option>
+                                <option value="theory">Theory-heavy</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-sm text-slate-300">Include</label>
+                            <select id="includeMode"
+                                class="mt-1 w-full rounded-xl bg-slate-900/60 ring-1 ring-white/10 px-3 py-2 text-sm focus-ring">
+                                <option value="all" selected>All topics</option>
+                                <option value="remaining">Only remaining (unchecked)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <button id="btnGenerate"
+                            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 shadow-soft ring-1 ring-indigo-400/30 focus-ring">Generate
+                            timetable</button>
+                        <button id="btnCopy"
+                            class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 ring-1 ring-white/10 focus-ring">Copy
+                            as text</button>
+                        <button id="btnDownload"
+                            class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/20 ring-1 ring-emerald-400/25 focus-ring">Download
+                            .txt</button>
+                    </div>
+
+                    <div class="mt-4 text-sm text-slate-300">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400">Estimated total study hours</span>
+                            <span id="estHours" class="tabular-nums">—</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="text-slate-400">Estimated weeks</span>
+                            <span id="estWeeks" class="tabular-nums">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 rounded-2xl bg-white/5 ring-1 ring-white/10 p-4 md:p-5">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h3 class="font-semibold">Your daily plan (example week)</h3>
+                            <p class="text-sm text-slate-400 mt-1">Regenerate anytime when your time changes.</p>
+                        </div>
+                        <div class="text-xs text-slate-400">Tip: focus on projects early.</div>
+                    </div>
+                    <div id="planOut" class="mt-4 space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="py-8 md:py-10">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold">💡 Project Code Ideas</h2>
+                    <p class="mt-2 text-slate-300">Pick a project for your current level. Each includes a suggested
+                        feature checklist.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 items-center">
+                    <label class="text-sm text-slate-300">Level:</label>
+                    <select id="projectFilter"
+                        class="bg-slate-900/60 ring-1 ring-white/10 rounded-xl px-3 py-2 text-sm focus-ring">
+                        <option value="all">All</option>
+                    </select>
+                    <input id="projectSearch" placeholder="Search projects..."
+                        class="bg-slate-900/60 ring-1 ring-white/10 rounded-xl px-3 py-2 text-sm focus-ring" />
+                </div>
+            </div>
+
+            <div id="projectGrid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <div
+                class="mt-6 rounded-2xl bg-gradient-to-r from-indigo-600/20 to-emerald-500/10 ring-1 ring-white/10 p-4 md:p-5">
+                <h3 class="font-semibold">Bonus challenges</h3>
+                <ul class="mt-2 text-sm text-slate-300 list-disc pl-5 space-y-1">
+                    <li>Build a Frontend Learning Website (like this page) with progress tracking + planner.</li>
+                    <li>Create a reusable UI component library (buttons, cards, modals, forms).</li>
+                    <li>Clone popular UIs (Netflix, Amazon, Twitter) focusing on layout + responsiveness.</li>
+                    <li>Daily UI challenge (30 days): ship one component per day.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Structure -->
+        <section id="structure" class="py-8 md:py-12">
+            <div class="grid lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-7 rounded-2xl bg-white/5 ring-1 ring-white/10 p-4 md:p-6">
+                    <h2 class="text-2xl md:text-3xl font-bold">🏗 Frontend Learning Website Structure</h2>
+                    <p class="mt-2 text-slate-300">A simple structure you can use to build your own learning platform.
+                    </p>
+
+                    <div class="mt-4">
+                        <div class="text-sm text-slate-300 font-semibold">Recommended pages</div>
+                        <div class="mt-2 grid sm:grid-cols-2 gap-3 text-sm">
+                            <div class="rounded-xl bg-slate-900/40 ring-1 ring-white/10 p-3">
+                                <div class="font-semibold">/roadmap</div>
+                                <div class="text-slate-400">Levels, topics, checklists, progress.</div>
+                            </div>
+                            <div class="rounded-xl bg-slate-900/40 ring-1 ring-white/10 p-3">
+                                <div class="font-semibold">/timetable</div>
+                                <div class="text-slate-400">Daily/weekly planner + reminders.</div>
+                            </div>
+                            <div class="rounded-xl bg-slate-900/40 ring-1 ring-white/10 p-3">
+                                <div class="font-semibold">/projects</div>
+                                <div class="text-slate-400">Project ideas + starter templates.</div>
+                            </div>
+                            <div class="rounded-xl bg-slate-900/40 ring-1 ring-white/10 p-3">
+                                <div class="font-semibold">/resources</div>
+                                <div class="text-slate-400">Links, notes, cheat-sheets, bookmarks.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <details class="rounded-2xl bg-slate-900/40 ring-1 ring-white/10 p-4" open>
+                            <summary class="cursor-pointer flex items-center justify-between">
+                                <div>
+                                    <div class="font-semibold">Suggested folder structure (vanilla)</div>
+                                    <div class="text-sm text-slate-400">Good for HTML/CSS/JS projects</div>
+                                </div>
+                                <svg class="chev h-5 w-5 text-slate-300 transition-transform" viewBox="0 0 20 20"
+                                    fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.24 4.5a.75.75 0 0 1-1.08 0l-4.24-4.5a.75.75 0 0 1 .02-1.06Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </summary>
+                            <pre class="mt-3 text-xs overflow-auto rounded-xl bg-slate-950/70 ring-1 ring-white/10 p-3"><code>my-learning-site/
+  index.html
+  /assets
+    /img
+    /icons
+  /css
+    styles.css
+  /js
+    app.js
+    roadmap.js
+    planner.js
+  /data
+    roadmap.json
+    projects.json
+  /pages
+    roadmap.html
+    timetable.html
+    projects.html
+    resources.html</code></pre>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-white/5 ring-1 ring-white/10 p-4 md:p-6">
+                    <h3 class="font-semibold">What to build (feature checklist)</h3>
+                    <ul class="mt-3 text-sm text-slate-300 space-y-2">
+                        <li class="flex gap-2"><span class="text-emerald-300">•</span>Progress tracking per topic
+                            (LocalStorage)</li>
+                        <li class="flex gap-2"><span class="text-emerald-300">•</span>Planner: hours/day → weekly
+                            schedule</li>
+                        <li class="flex gap-2"><span class="text-emerald-300">•</span>Project gallery with filters +
+                            search</li>
+                        <li class="flex gap-2"><span class="text-emerald-300">•</span>Resource bookmarks + notes</li>
+                        <li class="flex gap-2"><span class="text-emerald-300">•</span>Export/import progress (JSON)</li>
+                        <li class="flex gap-2"><span class="text-emerald-300">•</span>Deploy on Netlify/Vercel + custom
+                            domain</li>
+                    </ul>
+
+                    <div class="mt-5 rounded-2xl bg-amber-500/10 ring-1 ring-amber-400/20 p-4">
+                        <div class="font-semibold">Career tip</div>
+                        <p class="mt-1 text-sm text-slate-300">Build 2–3 strong portfolio projects, write a short case
+                            study for each (problem → solution → screenshots → tech used), and deploy them.</p>
+                    </div>
+
+                    <div class="mt-5">
+                        <label class="text-sm text-slate-300">Import progress (paste JSON)</label>
+                        <textarea id="importBox" rows="5"
+                            class="mt-1 w-full rounded-xl bg-slate-900/60 ring-1 ring-white/10 px-3 py-2 text-sm focus-ring"
+                            placeholder='{"done":{"topicId":true}}'></textarea>
+                        <div class="mt-2 flex gap-2">
+                            <button id="btnImport"
+                                class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 ring-1 ring-white/10 focus-ring">Import</button>
+                            <button id="btnClearImport"
+                                class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 ring-1 ring-white/10 focus-ring">Clear</button>
+                        </div>
+                        <p id="importMsg" class="mt-2 text-xs text-slate-400"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-10 border-t border-white/10 text-sm text-slate-400">
+            <div
+                class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row gap-3 items-start md:items-center justify-between">
+                <div>
+                    <div class="text-slate-300 font-semibold">Frontend Roadmap Pallu</div>
+                    <div>Single-page learning site • Built with Tailwind CDN + vanilla JS</div>
+                </div>
+                <div class="flex gap-3">
+                    <a class="hover:text-slate-200" href="#top">Back to top</a>
+                    <a class="hover:text-slate-200" href="#roadmap">Roadmap</a>
+                    <a class="hover:text-slate-200" href="#timetable">Daily plan</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
